@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قريبًا الافتتاح | مركز عزة الألماني للرعاية الحرجة وإنقاذ القلب</title>
+    <style>
+        :root {
+            --bg-dark: #071925;
+            --bg-card: #0D2638;
+            --primary: #00A8E8;
+            --primary-glow: rgba(0, 168, 232, 0.35);
+            --accent: #E63946;
+            --accent-glow: rgba(230, 57, 70, 0.4);
+            --gold: #F4A261;
+            --text-light: #F1FAEE;
+            --text-muted: #A8DADC;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* شريط التنقل العلوي */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(7, 25, 37, 0.92);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--white);
+        }
+
+        .pulse-dot {
+            width: 12px;
+            height: 12px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--accent);
+            animation: pulse 1.5s infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-cta {
+            background: var(--accent);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--accent-glow);
+        }
+
+        /* القسم الرئيسي Hero */
+        .hero {
+            min-height: 100vh;
+            padding: 130px 5% 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at 50% 30%, #103752 0%, var(--bg-dark) 75%);
+        }
+
+        .coming-soon-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(230, 57, 70, 0.15);
+            border: 1px solid rgba(230, 57, 70, 0.5);
+            color: #FF8FA3;
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: 3.1rem;
+            font-weight: 900;
+            line-height: 1.25;
+            max-width: 880px;
+            margin-bottom: 14px;
+            background: linear-gradient(to left, #FFFFFF, #A8DADC);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .subtitle-en {
+            font-size: 1.15rem;
+            color: var(--primary);
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            direction: ltr;
+            font-weight: 600;
+        }
+
+        .hero p.lead {
+            max-width: 740px;
+            font-size: 1.18rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+        }
+
+        /* خط نبض القلب المتحرك */
+        .ecg-container {
+            width: 100%;
+            max-width: 520px;
+            height: 60px;
+            margin: 10px auto 35px;
+            overflow: hidden;
+        }
+
+        .ecg-line {
+            stroke: var(--accent);
+            stroke-width: 3;
+            fill: none;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 3s linear infinite;
+            filter: drop-shadow(0 0 8px var(--accent));
+        }
+
+        /* العداد التنازلي / مؤشر الجاهزية */
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            max-width: 620px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .time-box {
+            background: rgba(13, 38, 56, 0.85);
+            border: 1px solid rgba(0, 168, 232, 0.25);
+            border-radius: 14px;
+            padding: 18px 10px;
+            backdrop-filter: blur(8px);
+        }
+
+        .time-box span.num {
+            display: block;
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.1;
+        }
+
+        .time-box span.label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* أزرار التفاعل */
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #C1121F);
+            color: var(--white);
+            padding: 15px 34px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            box-shadow: 0 8px 25px var(--accent-glow);
+            transition: transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--white);
+            padding: 15px 34px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: background 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* إحصائيات سريعة */
+        .stats-bar {
+            background: var(--bg-card);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 40px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        /* الأقسام العامة */
+        .section-wrap {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title span {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--white);
+            font-weight: 800;
+        }
+
+        /* بطاقة القصة التذكارية */
+        .tribute-card {
+            background: linear-gradient(145deg, #0E2B3E, #091E2C);
+            border: 1px solid rgba(244, 162, 97, 0.3);
+            border-radius: 20px;
+            padding: 45px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .tribute-badge {
+            display: inline-block;
+            background: rgba(244, 162, 97, 0.15);
+            color: var(--gold);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .tribute-card h3 {
+            font-size: 1.7rem;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .tribute-card p {
+            font-size: 1.12rem;
+            color: #DCEEF2;
+            line-height: 1.9;
+        }
+
+        /* شبكة الخدمات */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            padding: 32px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+        }
+
+        .service-tag {
+            display: inline-block;
+            background: rgba(0, 168, 232, 0.15);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 5px 14px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            direction: ltr;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        /* شبكة المقرات */
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+        }
+
+        .location-card {
+            background: linear-gradient(145deg, #0E2B3E, #0A202F);
+            border: 1px solid rgba(0, 168, 232, 0.25);
+            border-radius: 18px;
+            padding: 35px;
+        }
+
+        .location-badge {
+            display: inline-block;
+            background: rgba(0, 168, 232, 0.18);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .location-card h3 {
+            font-size: 1.45rem;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .location-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .location-address {
+            background: rgba(7, 25, 37, 0.7);
+            padding: 14px 18px;
+            border-radius: 10px;
+            border-right: 3px solid var(--accent);
+            color: var(--white);
+            font-size: 0.96rem;
+            margin-top: 15px;
+        }
+
+        /* شريط التقدم للافتتاح */
+        .progress-section {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 45px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .progress-step {
+            margin-bottom: 24px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to left, var(--primary), #48CAE4);
+            border-radius: 10px;
+        }
+
+        /* نموذج التسجيل للتنبيهات والشراكة */
+        .notify-box {
+            background: linear-gradient(135deg, #103752, #0A2233);
+            border: 1px solid rgba(0, 168, 232, 0.3);
+            border-radius: 20px;
+            padding: 50px 30px;
+            text-align: center;
+        }
+
+        .notify-box h2 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .notify-box p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .notify-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .notify-form input, .notify-form select {
+            padding: 14px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(7, 25, 37, 0.8);
+            color: var(--white);
+            font-size: 1rem;
+            flex: 1 1 200px;
+            outline: none;
+        }
+
+        .notify-form input::placeholder {
+            color: #7F9EB2;
+        }
+
+        #form-msg {
+            margin-top: 15px;
+            color: #80ED99;
+            font-weight: 700;
+            display: none;
+        }
+
+        /* الفوتر */
+        footer {
+            background: #041018;
+            padding: 55px 5% 30px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            margin-bottom: 8px;
+        }
+
+        .disclaimer {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.82rem;
+            color: #6C8A9E;
+            direction: ltr;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(230, 57, 70, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(230, 57, 70, 0); }
+        }
+
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.1rem; }
+            .countdown-grid { grid-template-columns: repeat(2, 1fr); }
+            .tribute-card, .progress-section { padding: 28px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل -->
+    <nav>
+        <div class="nav-brand">
+            <span class="pulse-dot"></span>
+            <span>مؤسسة عزة الطبية الخيرية</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#story">قصة التأسيس</a></li>
+            <li><a href="#services">الأقسام الطبية</a></li>
+            <li><a href="#locations">المقرات</a></li>
+            <li><a href="#roadmap">مراحل الافتتاح</a></li>
+        </ul>
+        <a href="#join" class="nav-cta">سجّل كشريك أو داعم</a>
+    </nav>
+
+    <!-- القسم التمهيدي للافتتاح -->
+    <header class="hero">
+        <div class="coming-soon-pill">
+            <span class="pulse-dot"></span>
+            قريبًا في مدينة الشيخ زايد بمصر — بمعايير طبية ألمانية من ميونخ
+        </div>
+
+        <h1>مركز عزة الألماني للرعاية الحرجة وإنقاذ القلب</h1>
+        <div class="subtitle-en">AZZA GERMAN CRITICAL CARE &amp; CARDIAC RESCUE CENTER</div>
+
+        <!-- رسم نبض القلب المتحرك -->
+        <div class="ecg-container">
+            <svg viewBox="0 0 500 60" width="100%" height="100%">
+                <path class="ecg-line" d="M0,30 L140,30 L155,10 L170,50 L185,5 L200,55 L215,30 L320,30 L335,12 L350,48 L365,8 L380,52 L395,30 L500,30" />
+            </svg>
+        </div>
+
+        <p class="lead">
+            صرح طبي خيري متطور يربط بين الخبرات الطبية في <strong>ميونخ بألمانيا</strong> و<strong>مدينة الشيخ زايد بمصر</strong> لإنقاذ حالات توقف القلب ومضاعفات السكري الحرجة <strong>مجانًا بالكامل لغير القادرين</strong>.
+        </p>
+
+        <!-- عداد تنازلي تفاعلي لأكثر من 300 يوم -->
+        <div class="countdown-grid" id="countdown">
+            <div class="time-box">
+                <span class="num" id="days">345</span>
+                <span class="label">يوم</span>
+            </div>
+            <div class="time-box">
+                <span class="num" id="hours">18</span>
+                <span class="label">ساعة</span>
+            </div>
+            <div class="time-box">
+                <span class="num" id="minutes">42</span>
+                <span class="label">دقيقة</span>
+            </div>
+            <div class="time-box">
+                <span class="num" id="seconds">15</span>
+                <span class="label">ثانية</span>
+            </div>
+        </div>
+
+        <div class="hero-actions">
+            <a href="#join" class="btn-primary">كن جزءًا من التأسيس</a>
+            <a href="#locations" class="btn-secondary">تعرف على مقراتنا</a>
+        </div>
+    </header>
+
+    <!-- أرقام ومعايير المركز -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <h3>&lt; 10 دقائق</h3>
+            <p>زمن الفرز والتدخل في وحدة ألم الصدر الألمانية</p>
+        </div>
+        <div class="stat-item">
+            <h3>24 / 7</h3>
+            <p>طوارئ إنعاش القلب والرعاية المركزة بالشيخ زايد</p>
+        </div>
+        <div class="stat-item">
+            <h3>100%</h3>
+            <p>رعاية مجانية بالكامل للحالات الحرجة غير القادرة</p>
+        </div>
+        <div class="stat-item">
+            <h3>ميونخ — الشيخ زايد</h3>
+            <p>ربط رقمي واستشارات مباشرة مع أطباء ميونخ</p>
+        </div>
+    </div>
+
+    <!-- قسم القصة -->
+    <section class="section-wrap" id="story">
+        <div class="tribute-card">
+            <div class="tribute-badge">صدقة جارية ووفاء لا ينقطع</div>
+            <h3>من رحم الفقد.. تولد الحياة</h3>
+            <p>
+                تأسست <strong>مؤسسة عزة الطبية الخيرية</strong> تخليدًا لذكرى والدة المؤسس (السيدة الفاضلة/ <strong>عزة</strong> رحمها الله) التي رحلت إثر توقف مفاجئ في عضلة القلب ومضاعفات مرض السكري. ومن هذا المنطلق الإنساني، نعمل من مكتبنا التنسيقي في <strong>ميونخ بألمانيا</strong> على نقل أحدث أنظمة الرعاية الحرجة إلى <strong>مدينة الشيخ زايد بمصر</strong>، لضمان حصول كل مريض في لحظات الخطر على فرصة حقيقية للنجاة دون انتظار أو عوائق مادية.
+            </p>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات الطبية -->
+    <section class="section-wrap" id="services">
+        <div class="section-title">
+            <span>النظام الطبي الألماني</span>
+            <h2>الأقسام والوحدات المتخصصة في المركز</h2>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-tag">CHEST PAIN UNIT (CPU)</span>
+                <h3>وحدة ألم الصدر وإنعاش القلب</h3>
+                <p>نظام ألماني متكامل للتشخيص الفوري للجلطات واضطرابات النبض وتوقف القلب خلال الدقائق العشر الأولى وتوفير أدوية إذابة الجلطات فورًا.</p>
+            </div>
+
+            <div class="service-card">
+                <span class="service-tag">CCU &amp; METABOLIC ICU</span>
+                <h3>الرعاية المركزة للقلب والسكري</h3>
+                <p>غرف عناية فائقة معزولة بأحدث أجهزة المراقبة الألمانية لعلاج الغيبوبة السكرية الكيتونية، الفشل الكلوي الحاد، وحالات القلب غير المستقرة.</p>
+            </div>
+
+            <div class="service-card">
+                <span class="service-tag">NOTARZT SYSTEM</span>
+                <h3>إسعاف "الطبيب الطائر"</h3>
+                <p>أسطول إسعاف مجهز كوحدة رعاية مركزة متنقلة يرافقه طبيب طوارئ لبدء بروتوكول الإنعاش من منزل المريض قبل الوصول للمركز.</p>
+            </div>
+
+            <div class="service-card">
+                <span class="service-tag">DIABETIC LIMB RESCUE</span>
+                <h3>وحدة إنقاذ القدم السكري</h3>
+                <p>تدخل جراحي ووعائي عاجل لإنقاذ الأطراف ومنع تسمم الدم أو البتر الناتج عن مضاعفات السكري المتقدمة.</p>
+            </div>
+
+            <div class="service-card">
+                <span class="service-tag">TELE-ICU MUNICH</span>
+                <h3>الربط الرقمي مع ميونخ</h3>
+                <p>ملف طبي إلكتروني يربط أجهزة الرعاية المركزة باستشاريين في ميونخ لمتابعة الحالات المعقدة على مدار الساعة.</p>
+            </div>
+
+            <div class="service-card">
+                <span class="service-tag">CATH LAB (PHASE 2)</span>
+                <h3>وحدة القسطرة القلبية الطارئة</h3>
+                <p>تجهيز غرفة قسطرة قلبية تعمل 24 ساعة لتركيب الدعامات وفتح الشرايين التاجية المسدودة في أسرع وقت ممكن.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المقرات (الشيخ زايد وميونخ) -->
+    <section class="section-wrap" id="locations">
+        <div class="section-title">
+            <span>جسر طبي بين مصر وألمانيا</span>
+            <h2>مقرات المؤسسة والمركز الطبي</h2>
+        </div>
+
+        <div class="locations-grid">
+            <div class="location-card">
+                <span class="location-badge">المقر الطبي الرئيسي — مصر</span>
+                <h3>مركز عزة الألماني للرعاية الحرجة</h3>
+                <p>يضم وحدات الطوارئ، الرعاية المركزة للقلب والسكري، وأسطول إسعاف الطبيب الطائر لخدمة المرضى مجانًا.</p>
+                <div class="location-address">
+                    <strong>العنوان:</strong> المحور المركزي، الحي السادس، مدينة الشيخ زايد، محافظة الجيزة، جمهورية مصر العربية.
+                </div>
+            </div>
+
+            <div class="location-card">
+                <span class="location-badge">المكتب التنسيقي والطبي — ألمانيا</span>
+                <h3>مكتب تنسيق الشراكات والتكنولوجيا الطبية</h3>
+                <p>يتولى الإشراف على نقل البروتوكولات العلاجية الألمانية، توريد الأجهزة الطبية الحديثة، وتنسيق الاستشارات عن بُعد وتدريب الكوادر.</p>
+                <div class="location-address" style="direction: ltr; text-align: left;">
+                    <strong>Munich Office:</strong> Maximilianstraße 35, 80539 München, Deutschland (Germany).
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم جاهزية الافتتاح -->
+    <section class="section-wrap" id="roadmap">
+        <div class="section-title">
+            <span>الشفافية والمتابعة</span>
+            <h2>مؤشر التجهيز والاستعداد للافتتاح</h2>
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-step">
+                <div class="progress-header">
+                    <span>1. الرؤية والتخطيط الطبي والهندسي (بالمعايير الألمانية)</span>
+                    <span>100%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-fill" style="width: 100%;"></div>
+                </div>
+            </div>
+
+            <div class="progress-step">
+                <div class="progress-header">
+                    <span>2. إجراءات إشهار مؤسسة عزة الطبية الخيرية في مصر</span>
+                    <span>قيد التنفيذ</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-fill" style="width: 65%;"></div>
+                </div>
+            </div>
+
+            <div class="progress-step">
+                <div class="progress-header">
+                    <span>3. تنسيق توريد الأجهزة الطبية والتدريب من مكتب ميونخ</span>
+                    <span>قيد الإعداد</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-fill" style="width: 40%;"></div>
+                </div>
+            </div>
+
+            <div class="progress-step" style="margin-bottom: 0;">
+                <div class="progress-header">
+                    <span>4. التجهيز الميداني لمقر الشيخ زايد وافتتاح المرحلة الأولى</span>
+                    <span>المرحلة القادمة</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-fill" style="width: 15%;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التسجيل والمشاركة -->
+    <section class="section-wrap" id="join">
+        <div class="notify-box">
+            <h2>كن شريكًا في إنقاذ كل نبضة</h2>
+            <p>سواء كنت طبيبًا، خبيرًا تقنيًا، داعمًا، أو مهتمًا بمتابعة أخبار الافتتاح الرسمي في الشيخ زايد، سجّل بياناتك لنكون على تواصل مباشر.</p>
+
+            <form class="notify-form" onsubmit="handleSubscribe(event)">
+                <input type="text" placeholder="الاسم الكامل" required>
+                <input type="email" placeholder="البريد الإلكتروني" required>
+                <select required>
+                    <option value="">صفة المشاركة...</option>
+                    <option value="doctor">طبيب / كادر طبي (مصر أو ألمانيا)</option>
+                    <option value="donor">داعم / شريك في الخير</option>
+                    <option value="partner">مورد أجهزة طبية / شريك تقني</option>
+                    <option value="follower">مهتم بمتابعة موعد الافتتاح</option>
+                </select>
+                <button type="submit" class="btn-primary">إرسال وتسجيل</button>
+            </form>
+            <div id="form-msg">شكرًا لك! تم تسجيل بياناتك بنجاح في قائمة شركاء ومتابعي مركز عزة الألماني.</div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <p><strong>مؤسسة عزة الطبية الخيرية — مركز عزة الألماني للرعاية الحرجة وإنقاذ القلب</strong></p>
+        <p>المقر الطبي: مدينة الشيخ زايد، الجيزة، مصر | المكتب التنسيقي: ميونخ، ألمانيا (München, Deutschland)</p>
+        <p>البريد الإلكتروني: info@azza-medical.org</p>
+        
+    </footer>
+
+    <script>
+        // عداد تنازلي يبدأ من 345 يوم (أكثر من 300 يوم)
+        const targetDate = new Date();
+        targetDate.setDate(targetDate.getDate() + 345);
+        targetDate.setHours(targetDate.getHours() + 18);
+        targetDate.setMinutes(targetDate.getMinutes() + 42);
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance > 0) {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = days;
+                document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+                document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+                document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        function handleSubscribe(e) {
+            e.preventDefault();
+            document.getElementById("form-msg").style.display = "block";
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
