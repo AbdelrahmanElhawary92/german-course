@@ -3,296 +3,207 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Praktisches Deutsch – نادي محادثة ألماني عملي (100% Deutsch) بموضوعات مفتوحة واشتراك أسبوعي ساعة يومياً، مع مواقف حياتية واقعية، غرف محادثة، ولقاء متحدث أصلي.">
-  <title>Praktisches Deutsch | نادي محادثة ألماني 100% Deutsch</title>
+  <meta name="description" content="Praktisches Deutsch – نادي محادثة ألماني عملي بثلاث لغات: العربية والإنجليزية والألمانية.">
+  <title>Praktisches Deutsch | German Conversation Club</title>
   <style>
-    :root { --blue:#2563eb; --blue-dark:#1d4ed8; --purple:#7c3aed; --green:#16a34a; --ink:#172033; --muted:#64748b; --line:#e5e7eb; --bg:#f8fafc; --white:#fff; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    html { scroll-behavior:smooth; scroll-padding-top:90px; }
-    body { font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.75; }
-    a { color:inherit; text-decoration:none; }
-    button { font:inherit; cursor:pointer; }
-    .container { width:min(1120px,calc(100% - 36px)); margin:auto; }
-    section { padding:72px 0; }
-    h1,h2,h3 { line-height:1.3; }
-    p { color:var(--muted); }
-    button,a { -webkit-tap-highlight-color:transparent; }
-
-    header { position:sticky; top:0; z-index:1000; background:rgba(255,255,255,.97); border-bottom:1px solid var(--line); backdrop-filter:blur(12px); }
-    .nav { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:14px; }
-    .logo { display:flex; align-items:center; gap:10px; font-size:20px; font-weight:900; }
-    .logo-icon { display:grid; place-items:center; width:42px; height:42px; border-radius:13px; color:white; background:linear-gradient(135deg,var(--blue),var(--purple)); }
-    .nav-right { display:flex; align-items:center; gap:10px; }
-    .lang-btn { border:1px solid #cbd5e1; background:white; color:var(--ink); padding:10px 15px; border-radius:10px; font-weight:850; min-width:76px; }
-    .lang-btn:hover { border-color:var(--blue); color:var(--blue); }
-
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:14px 22px; border:0; border-radius:12px; font-weight:850; text-align:center; transition:transform .2s,background .2s; }
-    .btn:hover { transform:translateY(-2px); }
-    .btn-blue { background:var(--blue); color:white; }
-    .btn-blue:hover { background:var(--blue-dark); }
-    .btn-green { background:var(--green); color:white; }
-    .btn-green:hover { background:#15803d; }
-    .btn-light { background:white; color:var(--ink); border:1px solid #dbe2ea; }
-    .btn-light:hover { color:var(--blue); border-color:var(--blue); }
-    .full-btn { width:100%; }
-
-    .hero {
-      padding:65px 0;
-      background:
-        radial-gradient(circle at 10% 20%,rgba(37,99,235,.10),transparent 35%),
-        radial-gradient(circle at 90% 10%,rgba(124,58,237,.10),transparent 30%);
-    }
-    .hero-grid { display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:48px; }
-    .badge { display:inline-block; padding:7px 14px; border-radius:999px; background:#eff6ff; color:var(--blue-dark); border:1px solid #dbeafe; font-size:14px; font-weight:850; margin-bottom:18px; }
-    .hero h1 { font-size:clamp(36px,5.2vw,60px); letter-spacing:-1px; margin-bottom:20px; color:#111827; }
-    .hero h1 span { display:block; color:var(--blue); }
-    .hero-text { font-size:18px; margin-bottom:24px; }
-    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:25px; }
-    .hero-mini { display:flex; flex-wrap:wrap; gap:18px; font-size:14px; font-weight:750; }
-    .hero-mini strong { color:var(--ink); }
-
-    .price-card { position:relative; background:white; border:1px solid var(--line); border-radius:24px; padding:30px; box-shadow:0 22px 65px rgba(15,23,42,.09); overflow:hidden; }
-    .price-card:before { content:""; position:absolute; top:0; inset-inline:0; height:5px; background:linear-gradient(90deg,var(--blue),var(--purple)); }
-    .price-label { color:var(--muted); font-weight:750; }
-    .price { display:flex; align-items:baseline; gap:9px; margin:8px 0; }
-    .price-number { font-size:54px; line-height:1.1; font-weight:950; color:#111827; }
-    .price-currency { font-size:22px; font-weight:900; color:var(--blue); }
-    .local-price { font-size:14px; font-weight:700; color:var(--green); margin-bottom:16px; }
-    .price-list { list-style:none; display:grid; gap:10px; margin:20px 0 24px; }
-    .price-list li { display:flex; align-items:flex-start; gap:9px; font-size:15px; }
-    .check { color:#16a34a; font-weight:950; }
-    .small-note { font-size:12px; text-align:center; margin-top:12px; color:var(--muted); }
-
-    .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-    .stat { background:white; border:1px solid var(--line); border-radius:16px; padding:20px; text-align:center; }
-    .stat-number { font-size:27px; color:var(--blue); font-weight:950; }
-    .stat-text { color:var(--muted); font-size:14px; font-weight:750; }
-
-    .section-head { max-width:760px; margin:0 auto 38px; text-align:center; }
-    .section-kicker { color:var(--blue); font-weight:900; font-size:14px; margin-bottom:8px; }
-    .section-head h2 { font-size:clamp(28px,4vw,42px); margin-bottom:13px; color:#111827; }
-    .section-head p { font-size:17px; }
-
-    .features { background:white; }
-    .features-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; max-width:960px; margin:auto; }
-    .feature { background:white; border:1px solid var(--line); border-radius:18px; padding:26px; transition:.2s; }
-    .feature:hover { transform:translateY(-3px); box-shadow:0 15px 35px rgba(15,23,42,.07); }
-    .feature-icon { width:48px; height:48px; display:grid; place-items:center; border-radius:14px; background:#eff6ff; font-size:23px; margin-bottom:14px; }
-    .feature h3 { font-size:19px; margin-bottom:8px; }
-    .feature p { font-size:15px; }
-    .highlight-feature { background:linear-gradient(145deg,#111827,#26334d); border-color:#334155; color:white; }
-    .highlight-feature .feature-icon { background:rgba(255,255,255,.12); }
-    .highlight-feature h3 { color:white; }
-    .highlight-feature p { color:#cbd5e1; }
-
-    .topics-section { background:var(--bg); }
-    .topics-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; max-width:960px; margin:auto; }
-    .topic-card { background:white; border:1px solid var(--line); border-radius:16px; padding:22px; }
-    .topic-card h3 { font-size:17px; margin-bottom:6px; color:#111827; }
-    .topic-card p { font-size:14px; }
-
-    .native-banner { max-width:960px; margin:24px auto 0; padding:24px; border-radius:18px; background:linear-gradient(135deg,#ede9fe,#eff6ff); border:1px solid #c4b5fd; display:flex; align-items:center; gap:18px; }
-    .native-badge { font-size:34px; flex-shrink:0; }
-    .native-banner h3 { color:#4c1d95; font-size:19px; margin-bottom:4px; }
-    .native-banner p { color:#3730a3; font-size:15px; }
-
-    .trial-section { background:linear-gradient(180deg,#eff6ff,#f8fafc); }
-    .trial-card { max-width:850px; margin:auto; padding:clamp(25px,5vw,45px); background:white; border:1px solid #dbeafe; border-radius:24px; box-shadow:0 20px 50px rgba(37,99,235,.08); text-align:center; }
-    .trial-icon { display:grid; place-items:center; width:62px; height:62px; margin:0 auto 15px; border-radius:18px; background:#eff6ff; font-size:30px; }
-    .trial-card h2 { font-size:clamp(26px,4vw,38px); margin-bottom:12px; }
-    .trial-card > p { max-width:650px; margin:0 auto 24px; }
-
-    .cta { padding:70px 0; color:white; text-align:center; background:linear-gradient(135deg,#1d4ed8,#5b21b6); }
-    .cta h2 { font-size:clamp(28px,4.5vw,44px); margin-bottom:13px; }
-    .cta p { color:rgba(255,255,255,.9); max-width:680px; margin:0 auto 24px; }
-    .cta .btn { background:white; color:var(--blue-dark); }
-
-    footer { background:#0f172a; color:white; padding:26px 0; }
-    .footer-content { display:flex; justify-content:space-between; align-items:center; gap:15px; }
-    .footer-logo { font-size:18px; font-weight:900; }
-    .footer-text { font-size:13px; color:#94a3b8; }
-
-    @media(max-width:900px) {
-      .hero-grid { grid-template-columns:1fr; gap:30px; }
-      .topics-grid { grid-template-columns:repeat(2,1fr); }
-    }
-    @media(max-width:700px) {
-      section { padding:52px 0; }
-      .hero-actions { flex-direction:column; }
-      .hero-actions .btn { width:100%; }
-      .stats-grid { grid-template-columns:repeat(2,1fr); }
-      .features-grid,.topics-grid { grid-template-columns:1fr; }
-      .native-banner { flex-direction:column; text-align:center; }
-      .footer-content { flex-direction:column; text-align:center; }
-    }
+    :root{--blue:#2563eb;--blue-dark:#1d4ed8;--purple:#7c3aed;--green:#16a34a;--ink:#172033;--muted:#64748b;--line:#e5e7eb;--bg:#f8fafc}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75}
+    a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+    .container{width:min(1120px,calc(100% - 36px));margin:auto}
+    section{padding:72px 0}h1,h2,h3{line-height:1.3}p{color:var(--muted)}
+    header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900}
+    .logo-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;color:white;background:linear-gradient(135deg,var(--blue),var(--purple))}
+    .nav-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .language-switcher{display:flex;align-items:center;gap:6px;padding:4px;border:1px solid #dbe2ea;background:#f8fafc;border-radius:12px}
+    .lang-btn{border:1px solid transparent;background:transparent;color:var(--ink);padding:8px 11px;border-radius:8px;font-weight:850;white-space:nowrap}
+    .lang-btn:hover{border-color:#bfdbfe;color:var(--blue)}
+    .lang-btn.active{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 2px 7px rgba(37,99,235,.2)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border:0;border-radius:12px;font-weight:850;text-align:center;transition:transform .2s,background .2s}
+    .btn:hover{transform:translateY(-2px)}.btn-blue{background:var(--blue);color:white}.btn-blue:hover{background:var(--blue-dark)}
+    .btn-green{background:var(--green);color:white}.btn-green:hover{background:#15803d}
+    .btn-light{background:white;color:var(--ink);border:1px solid #dbe2ea}.full-btn{width:100%}
+    .hero{padding:65px 0;background:radial-gradient(circle at 10% 20%,rgba(37,99,235,.10),transparent 35%),radial-gradient(circle at 90% 10%,rgba(124,58,237,.10),transparent 30%)}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:48px}
+    .badge{display:inline-block;padding:7px 14px;border-radius:999px;background:#eff6ff;color:var(--blue-dark);border:1px solid #dbeafe;font-size:14px;font-weight:850;margin-bottom:18px}
+    .hero h1{font-size:clamp(36px,5.2vw,60px);letter-spacing:-1px;margin-bottom:20px;color:#111827}
+    .hero h1 span{display:block;color:var(--blue)}.hero-text{font-size:18px;margin-bottom:24px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:25px}
+    .hero-mini{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;font-weight:750}.hero-mini strong{color:var(--ink)}
+    .price-card{position:relative;background:white;border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:0 22px 65px rgba(15,23,42,.09);overflow:hidden}
+    .price-card:before{content:"";position:absolute;top:0;inset-inline:0;height:5px;background:linear-gradient(90deg,var(--blue),var(--purple))}
+    .price-label{color:var(--muted);font-weight:750}.price{display:flex;align-items:baseline;gap:9px;margin:8px 0}
+    .price-number{font-size:54px;line-height:1.1;font-weight:950;color:#111827}.price-currency{font-size:22px;font-weight:900;color:var(--blue)}
+    .local-price{font-size:14px;font-weight:700;color:var(--green);margin-bottom:16px}
+    .price-list{list-style:none;display:grid;gap:10px;margin:20px 0 24px}
+    .price-list li{display:flex;align-items:flex-start;gap:9px;font-size:15px}.check{color:#16a34a;font-weight:950}
+    .small-note{font-size:12px;text-align:center;margin-top:12px;color:var(--muted)}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .stat{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+    .stat-number{font-size:27px;color:var(--blue);font-weight:950}.stat-text{color:var(--muted);font-size:14px;font-weight:750}
+    .section-head{max-width:760px;margin:0 auto 38px;text-align:center}
+    .section-kicker{color:var(--blue);font-weight:900;font-size:14px;margin-bottom:8px}
+    .section-head h2{font-size:clamp(28px,4vw,42px);margin-bottom:13px;color:#111827}
+    .section-head p{font-size:17px}.features{background:white}
+    .features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:960px;margin:auto}
+    .feature{background:white;border:1px solid var(--line);border-radius:18px;padding:26px;transition:.2s}
+    .feature:hover{transform:translateY(-3px);box-shadow:0 15px 35px rgba(15,23,42,.07)}
+    .feature-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#eff6ff;font-size:23px;margin-bottom:14px}
+    .feature h3{font-size:19px;margin-bottom:8px}.feature p{font-size:15px}
+    .highlight-feature{background:linear-gradient(145deg,#111827,#26334d);border-color:#334155;color:white}
+    .highlight-feature .feature-icon{background:rgba(255,255,255,.12)}.highlight-feature h3{color:white}.highlight-feature p{color:#cbd5e1}
+    .topics-section{background:var(--bg)}.topics-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:960px;margin:auto}
+    .topic-card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px}
+    .topic-card h3{font-size:17px;margin-bottom:6px;color:#111827}.topic-card p{font-size:14px}
+    .native-banner{max-width:960px;margin:24px auto 0;padding:24px;border-radius:18px;background:linear-gradient(135deg,#ede9fe,#eff6ff);border:1px solid #c4b5fd;display:flex;align-items:center;gap:18px}
+    .native-badge{font-size:34px;flex-shrink:0}.native-banner h3{color:#4c1d95;font-size:19px;margin-bottom:4px}
+    .native-banner p{color:#3730a3;font-size:15px}
+    .trial-section{background:linear-gradient(180deg,#eff6ff,#f8fafc)}
+    .trial-card{max-width:850px;margin:auto;padding:clamp(25px,5vw,45px);background:white;border:1px solid #dbeafe;border-radius:24px;box-shadow:0 20px 50px rgba(37,99,235,.08);text-align:center}
+    .trial-icon{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 15px;border-radius:18px;background:#eff6ff;font-size:30px}
+    .trial-card h2{font-size:clamp(26px,4vw,38px);margin-bottom:12px}.trial-card>p{max-width:650px;margin:0 auto 24px}
+    .cta{padding:70px 0;color:white;text-align:center;background:linear-gradient(135deg,#1d4ed8,#5b21b6)}
+    .cta h2{font-size:clamp(28px,4.5vw,44px);margin-bottom:13px}.cta p{color:rgba(255,255,255,.9);max-width:680px;margin:0 auto 24px}
+    .cta .btn{background:white;color:var(--blue-dark)}
+    footer{background:#0f172a;color:white;padding:26px 0}.footer-content{display:flex;justify-content:space-between;align-items:center;gap:15px}
+    .footer-logo{font-size:18px;font-weight:900}.footer-text{font-size:13px;color:#94a3b8}
+    [dir="rtl"] .hero-mini,[dir="rtl"] .price-list li{direction:rtl}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:30px}.topics-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:700px){section{padding:52px 0}.nav{flex-wrap:wrap;padding:12px 0}.nav-right{width:100%;justify-content:space-between}.language-switcher{gap:3px}.lang-btn{padding:7px 9px}.hero-actions{flex-direction:column}.hero-actions .btn{width:100%}.stats-grid{grid-template-columns:repeat(2,1fr)}.features-grid,.topics-grid{grid-template-columns:1fr}.native-banner{flex-direction:column;text-align:center}.footer-content{flex-direction:column;text-align:center}}
   </style>
 </head>
 <body>
-
 <header>
   <div class="container nav">
-    <a href="#top" class="logo">
-      <span class="logo-icon">D</span>
-      <span>Praktisches Deutsch</span>
-    </a>
+    <a href="#top" class="logo"><span class="logo-icon">D</span><span>Praktisches Deutsch</span></a>
     <div class="nav-right">
-      <button class="lang-btn" id="languageToggle" type="button">DE / عربي</button>
-      <a href="#trial" class="btn btn-green" data-ar="جلسة مجانية" data-de="Probestunde">جلسة مجانية</a>
+      <div class="language-switcher" role="group" aria-label="Choose language">
+        <button class="lang-btn active" type="button" data-lang="ar" aria-pressed="true">العربية</button>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">English</button>
+        <button class="lang-btn" type="button" data-lang="de" aria-pressed="false">Deutsch</button>
+      </div>
+      <a href="#trial" class="btn btn-green" data-ar="جلسة مجانية" data-en="Free trial" data-de="Probestunde">جلسة مجانية</a>
     </div>
   </div>
 </header>
-
 <main id="top">
   <section class="hero" id="course">
     <div class="container hero-grid">
       <div>
-        <div class="badge" data-ar="100% Deutsch | ممنوع العربي والإنجليزي في السيشن" data-de="100% Deutsch | Kein Arabisch oder Englisch">100% Deutsch | ممنوع العربي والإنجليزي في السيشن</div>
-        <h1>
-          <span data-ar="عيش الألماني" data-de="Sprich Deutsch">عيش الألماني</span>
-          <span data-ar="واتكلم بطلاقة كل يوم." data-de="jeden Tag fließend.">واتكلم بطلاقة كل يوم.</span>
-        </h1>
-        <p class="hero-text" data-ar="نادي محادثة ألماني تفاعلي باشتراك أسبوعي (ساعة يومياً عبر Zoom) بنظام الموضوعات المفتوحة المتجددة: مواقف حياتية واقعية، نقاشات حية، غرف محادثة صغيرة، ولقاء مباشر يومين في الأسبوع مع متحدث ألماني أصلي." data-de="Ein interaktiver deutscher Konversationsclub mit Wochenabo (1 Stunde täglich via Zoom) und offenen, wechselnden Themen: echte Alltagssituationen, lebendige Diskussionen, kleine Sprechgruppen und 2x pro Woche ein deutscher Muttersprachler.">
-          نادي محادثة ألماني تفاعلي باشتراك أسبوعي (ساعة يومياً عبر Zoom) بنظام الموضوعات المفتوحة المتجددة: مواقف حياتية واقعية، نقاشات حية، غرف محادثة صغيرة، ولقاء مباشر يومين في الأسبوع مع متحدث ألماني أصلي.
-        </p>
+        <div class="badge" data-ar="🇩🇪 100% ألماني | ممنوع العربي والإنجليزي داخل الجلسة" data-en="🇩🇪 100% German | No Arabic or English during sessions" data-de="🇩🇪 100% Deutsch | Kein Arabisch oder Englisch während der Sitzung">🇩🇪 100% ألماني | ممنوع العربي والإنجليزي داخل الجلسة</div>
+        <h1><span data-ar="عِش الألماني" data-en="Live German" data-de="Erlebe Deutsch">عِش الألماني</span><span data-ar="وتكلم بطلاقة كل يوم." data-en="Speak more confidently every day." data-de="Sprich jeden Tag flüssiger.">وتكلم بطلاقة كل يوم.</span></h1>
+        <p class="hero-text" data-ar="نادي محادثة ألماني تفاعلي باشتراك أسبوعي (ساعة يومياً عبر Zoom) بنظام الموضوعات المفتوحة والمتجددة: مواقف حياتية واقعية، نقاشات حية، غرف محادثة صغيرة، ولقاء مباشر يومين في الأسبوع مع متحدث ألماني أصلي." data-en="An interactive German conversation club with a weekly subscription (one hour daily via Zoom). Explore fresh, open-ended topics, real-life situations, lively discussions, small breakout rooms, and live sessions with a German native speaker twice a week." data-de="Ein interaktiver deutscher Konversationsclub mit Wochenabo (eine Stunde täglich via Zoom). Dich erwarten wechselnde, offene Themen, echte Alltagssituationen, lebendige Diskussionen, kleine Gesprächsgruppen und zweimal pro Woche ein Live-Treffen mit einem deutschen Muttersprachler.">نادي محادثة ألماني تفاعلي باشتراك أسبوعي (ساعة يومياً عبر Zoom) بنظام الموضوعات المفتوحة والمتجددة: مواقف حياتية واقعية، نقاشات حية، غرف محادثة صغيرة، ولقاء مباشر يومين في الأسبوع مع متحدث ألماني أصلي.</p>
         <div class="hero-actions">
-          <a href="https://wa.me/201000000000?text=أهلاً،%20عايز%20أشترك%20أسبوع%20في%20نادي%20المحادثة%20Praktisches%20Deutsch%20(1000%20جنيه)%20وابعتلي%20بيانات%20الدفع" target="_blank" class="btn btn-blue" data-ar="اشترك الآن وابدأ فوراً" data-de="Jetzt anmelden">اشترك الآن وابدأ فوراً</a>
-          <a href="#trial" class="btn btn-green" data-ar="🎁 احجز الجلسة التجريبية المجانية" data-de="🎁 Kostenlose Probestunde">🎁 احجز الجلسة التجريبية المجانية</a>
+          <a href="https://wa.me/201000000000?text=Hello%2C%20I%20would%20like%20to%20join%20Praktisches%20Deutsch%20for%20one%20week." target="_blank" rel="noopener" class="btn btn-blue" data-ar="اشترك الآن وابدأ فوراً" data-en="Join now and get started" data-de="Jetzt anmelden und loslegen">اشترك الآن وابدأ فوراً</a>
+          <a href="#trial" class="btn btn-green" data-ar="🎁 احجز الجلسة التجريبية المجانية" data-en="🎁 Book your free trial" data-de="🎁 Kostenlose Probestunde buchen">🎁 احجز الجلسة التجريبية المجانية</a>
         </div>
         <div class="hero-mini">
-          <span>✓ <strong data-ar="ابدأ من بكرة فوراً" data-de="Sofortiger Einstieg">ابدأ من بكرة فوراً</strong></span>
-          <span>✓ <strong data-ar="ساعة يومياً (9-10 م)" data-de="1 Std. täglich">ساعة يومياً (9-10 م)</strong></span>
-          <span>✓ <strong data-ar="مستوى A2+ فما فوق" data-de="Ab Niveau A2+">مستوى A2+ فما فوق</strong></span>
+          <span>✓ <strong data-ar="ابدأ في أي يوم" data-en="Start on any day" data-de="Einstieg an jedem Tag">ابدأ في أي يوم</strong></span>
+          <span>✓ <strong data-ar="ساعة يومياً (9–10 مساءً)" data-en="One hour daily (9–10 PM)" data-de="Täglich eine Stunde (21–22 Uhr)">ساعة يومياً (9–10 مساءً)</strong></span>
+          <span>✓ <strong data-ar="مستوى A2+ فما فوق" data-en="A2 level and above" data-de="Ab Niveau A2+">مستوى A2+ فما فوق</strong></span>
         </div>
       </div>
-
       <div class="price-card">
-        <div class="price-label" data-ar="الاشتراك الأسبوعي (7 أيام متتالية)" data-de="Wochenabo (7 Tage)">الاشتراك الأسبوعي (7 أيام متتالية)</div>
-        <div class="price"><div class="price-number">1,000</div><div class="price-currency">جنيه</div></div>
-        <p class="local-price" data-ar="أو 20 يورو للمقيمين خارج مصر (InstaPay / Vodafone Cash / PayPal)" data-de="Oder 20 € außerhalb Ägyptens">أو 20 يورو للمقيمين خارج مصر (InstaPay / Vodafone Cash / PayPal)</p>
+        <div class="price-label" data-ar="الاشتراك الأسبوعي (7 أيام متتالية)" data-en="Weekly subscription (7 consecutive days)" data-de="Wochenabo (7 aufeinanderfolgende Tage)">الاشتراك الأسبوعي (7 أيام متتالية)</div>
+        <div class="price"><div class="price-number">1,000</div><div class="price-currency" data-ar="جنيه" data-en="EGP" data-de="EGP">جنيه</div></div>
+        <p class="local-price" data-ar="أو 20 يورو للمقيمين خارج مصر (InstaPay / Vodafone Cash / PayPal)" data-en="Or €20 for participants outside Egypt (InstaPay / Vodafone Cash / PayPal)" data-de="Oder 20 € für Teilnehmende außerhalb Ägyptens (InstaPay / Vodafone Cash / PayPal)">أو 20 يورو للمقيمين خارج مصر (InstaPay / Vodafone Cash / PayPal)</p>
         <ul class="price-list">
-          <li><span class="check">✓</span><span data-ar="ساعة محادثة مباشرة يومياً لمدة أسبوع (من 9 لـ 10 م)" data-de="1 Live-Stunde täglich für 7 Tage">ساعة محادثة مباشرة يومياً لمدة أسبوع (من 9 لـ 10 م)</span></li>
-          <li><span class="check">✓</span><span data-ar="انغماس كامل: 100% ألماني داخل السيشن بدون ترجمة" data-de="100% Deutsch – keine Übersetzung im Kurs">انغماس كامل: 100% ألماني داخل السيشن بدون ترجمة</span></li>
-          <li><span class="check">✓</span><span data-ar="موضوعات مفتوحة ومتجددة كل يوم بدون ملل أو تكرار" data-de="Täglich neue, offene Gesprächsthemen">موضوعات مفتوحة ومتجددة كل يوم بدون ملل أو تكرار</span></li>
-          <li><span class="check">✓</span><span data-ar="غرف محادثة صغيرة (3-4 أفراد) عشان الكل يتكلم" data-de="Kleine Breakout Rooms (3–4 Personen)">غرف محادثة صغيرة (3-4 أفراد) عشان الكل يتكلم</span></li>
-          <li><span class="check">✓</span><span data-ar="حضور متحدث ألماني أصلي يومين في الأسبوع للنقاش المباشر" data-de="Deutscher Muttersprachler 2x pro Woche live dabei">حضور متحدث ألماني أصلي يومين في الأسبوع للنقاش المباشر</span></li>
+          <li><span class="check">✓</span><span data-ar="ساعة محادثة مباشرة يومياً لمدة أسبوع (من 9 إلى 10 مساءً)" data-en="One live conversation hour daily for seven days (9–10 PM)" data-de="Eine Live-Konversationsstunde täglich für sieben Tage (21–22 Uhr)">ساعة محادثة مباشرة يومياً لمدة أسبوع (من 9 إلى 10 مساءً)</span></li>
+          <li><span class="check">✓</span><span data-ar="انغماس كامل: 100% ألماني داخل الجلسة بدون ترجمة" data-en="Full immersion: 100% German during sessions, without translation" data-de="Vollständiges Eintauchen: 100% Deutsch im Kurs, ohne Übersetzung">انغماس كامل: 100% ألماني داخل الجلسة بدون ترجمة</span></li>
+          <li><span class="check">✓</span><span data-ar="موضوعات مفتوحة ومتجددة كل يوم بدون ملل أو تكرار" data-en="Fresh, open-ended topics every day—no boring repetition" data-de="Jeden Tag neue, offene Themen – ohne langweilige Wiederholungen">موضوعات مفتوحة ومتجددة كل يوم بدون ملل أو تكرار</span></li>
+          <li><span class="check">✓</span><span data-ar="غرف محادثة صغيرة (3–4 أفراد) عشان الكل يتكلم" data-en="Small breakout rooms (3–4 people) so everyone gets to speak" data-de="Kleine Gesprächsgruppen (3–4 Personen), damit alle sprechen">غرف محادثة صغيرة (3–4 أفراد) عشان الكل يتكلم</span></li>
+          <li><span class="check">✓</span><span data-ar="حضور متحدث ألماني أصلي يومين في الأسبوع للنقاش المباشر" data-en="A German native speaker joins live discussions twice a week" data-de="Zweimal pro Woche nimmt ein deutscher Muttersprachler live an den Gesprächen teil">حضور متحدث ألماني أصلي يومين في الأسبوع للنقاش المباشر</span></li>
         </ul>
-        <a href="https://wa.me/201000000000?text=أهلاً،%20عايز%20أشترك%20أسبوع%20في%20نادي%20المحادثة%20Praktisches%20Deutsch%20(1000%20جنيه)%20ممكن%20بيانات%20InstaPay%20أو%20فودافون%20كاش؟" target="_blank" class="btn btn-blue full-btn" data-ar="احجز أسبوعك الآن عبر واتساب" data-de="Woche per WhatsApp buchen">احجز أسبوعك الآن عبر واتساب</a>
-        <div class="small-note" data-ar="تقدر تنضم في أي يوم وتبدأ أسبوعك فوراً" data-de="Einstieg an jedem Tag möglich">تقدر تنضم في أي يوم وتبدأ أسبوعك فوراً</div>
+        <a href="https://wa.me/201000000000?text=Hello%2C%20I%20would%20like%20to%20subscribe%20to%20Praktisches%20Deutsch%20for%20one%20week.%20Please%20send%20me%20the%20payment%20details." target="_blank" rel="noopener" class="btn btn-blue full-btn" data-ar="احجز أسبوعك الآن عبر واتساب" data-en="Book your week via WhatsApp" data-de="Buche deine Woche per WhatsApp">احجز أسبوعك الآن عبر واتساب</a>
+        <div class="small-note" data-ar="تقدر تنضم في أي يوم وتبدأ أسبوعك فوراً" data-en="Join on any day and start your week right away" data-de="Du kannst an jedem Tag einsteigen und sofort beginnen">تقدر تنضم في أي يوم وتبدأ أسبوعك فوراً</div>
       </div>
     </div>
   </section>
-
   <section>
     <div class="container stats-grid">
-      <div class="stat"><div class="stat-number">100%</div><div class="stat-text" data-ar="ألماني داخل السيشن" data-de="Deutsch im Kurs">ألماني داخل السيشن</div></div>
-      <div class="stat"><div class="stat-number">7</div><div class="stat-text" data-ar="ساعات أسبوعياً" data-de="Stunden pro Woche">ساعات أسبوعياً</div></div>
-      <div class="stat"><div class="stat-number">2x</div><div class="stat-text" data-ar="متحدث ألماني أصلي" data-de="Muttersprachler">متحدث ألماني أصلي</div></div>
-      <div class="stat"><div class="stat-number">A2+</div><div class="stat-text" data-ar="المستوى المطلوب" data-de="Niveau">المستوى المطلوب</div></div>
+      <div class="stat"><div class="stat-number">100%</div><div class="stat-text" data-ar="ألماني داخل الجلسة" data-en="German during sessions" data-de="Deutsch im Kurs">ألماني داخل الجلسة</div></div>
+      <div class="stat"><div class="stat-number">7</div><div class="stat-text" data-ar="ساعات أسبوعياً" data-en="Hours per week" data-de="Stunden pro Woche">ساعات أسبوعياً</div></div>
+      <div class="stat"><div class="stat-number">2×</div><div class="stat-text" data-ar="متحدث ألماني أصلي أسبوعياً" data-en="Native-speaker sessions weekly" data-de="Muttersprachler pro Woche">متحدث ألماني أصلي أسبوعياً</div></div>
+      <div class="stat"><div class="stat-number">A2+</div><div class="stat-text" data-ar="المستوى المطلوب" data-en="Minimum level" data-de="Mindestniveau">المستوى المطلوب</div></div>
     </div>
   </section>
-
   <section class="features">
     <div class="container">
       <div class="section-head">
-        <div class="section-kicker" data-ar="نظام التدريب" data-de="Unsere Methode">نظام التدريب</div>
-        <h2 data-ar="إزاي بتقضي الساعة اليومية معانا؟" data-de="Wie läuft die tägliche Stunde ab?">إزاي بتقضي الساعة اليومية معانا؟</h2>
+        <div class="section-kicker" data-ar="نظام التدريب" data-en="Our approach" data-de="Unsere Methode">نظام التدريب</div>
+        <h2 data-ar="إزاي بتقضي الساعة اليومية معانا؟" data-en="What does your daily hour with us look like?" data-de="Wie läuft die tägliche Stunde bei uns ab?">إزاي بتقضي الساعة اليومية معانا؟</h2>
       </div>
       <div class="features-grid">
-        <div class="feature highlight-feature">
-          <div class="feature-icon">🇩🇪</div>
-          <h3 data-ar="100% Deutsch بدون ولا كلمة عربي" data-de="100% Deutsch ohne Übersetzung">100% Deutsch بدون ولا كلمة عربي</h3>
-          <p data-ar="ممنوع العربي والإنجليزي جوه السيشن؛ بنشرح أي كلمة جديدة بالألماني المبسط عشان مخك يتعود يفكر باللغة مباشرة." data-de="Kein Arabisch oder Englisch im Unterricht – wir erklären alles auf einfachem Deutsch.">ممنوع العربي والإنجليزي جوه السيشن؛ بنشرح أي كلمة جديدة بالألماني المبسط عشان مخك يتعود يفكر باللغة مباشرة.</p>
-        </div>
-        <div class="feature">
-          <div class="feature-icon">💬</div>
-          <h3 data-ar="مواقف واقعية وتعبيرات حية" data-de="Alltagssituationen & Redewendungen">مواقف واقعية وتعبيرات حية</h3>
-          <p data-ar="كل يوم بنبدأ بموقف عملي من الحياة اليومية في ألمانيا نطلع منه أهم التعبيرات والردود التلقائية اللي هتحتاجها فعلاً." data-de="Wir starten mit praktischen Alltagssituationen aus Deutschland und lebendigen Redewendungen.">كل يوم بنبدأ بموقف عملي من الحياة اليومية في ألمانيا نطلع منه أهم التعبيرات والردود التلقائية اللي هتحتاجها فعلاً.</p>
-        </div>
-        <div class="feature">
-          <div class="feature-icon">🗣️</div>
-          <h3 data-ar="غرف محادثة (3-4 أفراد)" data-de="Kleine Breakout Rooms">غرف محادثة (3-4 أفراد)</h3>
-          <p data-ar="بنقسمكم غرف صغيرة على Zoom تتناقشوا في موضوع اليوم بحرية، مع متابعة وتصحيح مستمر من المدرب." data-de="Austausch in kleinen Gruppen (3–4 Personen) mit direktem Feedback.">بنقسمكم غرف صغيرة على Zoom تتناقشوا في موضوع اليوم بحرية، مع متابعة وتصحيح مستمر من المدرب.</p>
-        </div>
-        <div class="feature">
-          <div class="feature-icon">🔄</div>
-          <h3 data-ar="موضوعات مفتوحة ومتجددة" data-de="Offene & wechselnde Themen">موضوعات مفتوحة ومتجددة</h3>
-          <p data-ar="مفيش منهج محفوظ ممل؛ كل يوم موضوع جديد يخليك تقدر تشترك في أي وقت وتجدد أسبوع ورا أسبوع بدون تكرار." data-de="Jeden Tag ein neues Thema – ideal zum Einsteigen und Verlängern ohne Wiederholung.">مفيش منهج محفوظ ممل؛ كل يوم موضوع جديد يخليك تقدر تشترك في أي وقت وتجدد أسبوع ورا أسبوع بدون تكرار.</p>
-        </div>
+        <div class="feature highlight-feature"><div class="feature-icon">🇩🇪</div><h3 data-ar="100% Deutsch بدون ولا كلمة عربي أو إنجليزي" data-en="100% German—no Arabic or English" data-de="100% Deutsch – ohne Arabisch oder Englisch">100% Deutsch بدون ولا كلمة عربي أو إنجليزي</h3><p data-ar="لا نستخدم العربية أو الإنجليزية أثناء الجلسة؛ نشرح الكلمات الجديدة بالألمانية المبسطة حتى تعتاد التفكير باللغة مباشرة." data-en="Arabic and English are not used during sessions. New words are explained in simple German so you get used to thinking directly in the language." data-de="Während der Sitzung verwenden wir weder Arabisch noch Englisch. Neue Wörter erklären wir auf einfachem Deutsch, damit du lernst, direkt in der Sprache zu denken.">لا نستخدم العربية أو الإنجليزية أثناء الجلسة؛ نشرح الكلمات الجديدة بالألمانية المبسطة حتى تعتاد التفكير باللغة مباشرة.</p></div>
+        <div class="feature"><div class="feature-icon">💬</div><h3 data-ar="مواقف واقعية وتعبيرات حية" data-en="Real-life situations and natural expressions" data-de="Alltagssituationen und natürliche Redewendungen">مواقف واقعية وتعبيرات حية</h3><p data-ar="كل يوم نبدأ بموقف عملي من الحياة اليومية في ألمانيا، ونتعلم منه أهم التعبيرات والردود التلقائية التي ستحتاجها فعلاً." data-en="Every day starts with a practical situation from everyday life in Germany, helping you learn useful expressions and natural responses." data-de="Jeden Tag beginnen wir mit einer praktischen Alltagssituation aus Deutschland und lernen dabei wichtige Redewendungen und spontane Antworten.">كل يوم نبدأ بموقف عملي من الحياة اليومية في ألمانيا، ونتعلم منه أهم التعبيرات والردود التلقائية التي ستحتاجها فعلاً.</p></div>
+        <div class="feature"><div class="feature-icon">🗣️</div><h3 data-ar="غرف محادثة صغيرة (3–4 أفراد)" data-en="Small conversation groups (3–4 people)" data-de="Kleine Gesprächsgruppen (3–4 Personen)">غرف محادثة صغيرة (3–4 أفراد)</h3><p data-ar="نقسم المشاركين إلى غرف صغيرة على Zoom لمناقشة موضوع اليوم بحرية، مع متابعة وتصحيح مستمر من المدرب." data-en="We split participants into small Zoom rooms to discuss the daily topic freely, with ongoing guidance and corrections from the instructor." data-de="Wir teilen die Teilnehmenden in kleine Zoom-Gruppen auf. Dort diskutieren sie frei über das Tagesthema und erhalten kontinuierliches Feedback und Korrekturen.">نقسم المشاركين إلى غرف صغيرة على Zoom لمناقشة موضوع اليوم بحرية، مع متابعة وتصحيح مستمر من المدرب.</p></div>
+        <div class="feature"><div class="feature-icon">🔄</div><h3 data-ar="موضوعات مفتوحة ومتجددة" data-en="Fresh, open-ended topics" data-de="Offene und abwechslungsreiche Themen">موضوعات مفتوحة ومتجددة</h3><p data-ar="لا يوجد منهج محفوظ وممل؛ كل يوم موضوع جديد، ويمكنك الاشتراك في أي وقت وتجديد أسبوعك دون تكرار." data-en="There is no rigid, repetitive syllabus. A new topic every day means you can join at any time and renew week after week." data-de="Kein starrer, langweiliger Lehrplan: Jeden Tag gibt es ein neues Thema. Du kannst jederzeit einsteigen und Woche für Woche verlängern.">لا يوجد منهج محفوظ وممل؛ كل يوم موضوع جديد، ويمكنك الاشتراك في أي وقت وتجديد أسبوعك دون تكرار.</p></div>
       </div>
     </div>
   </section>
-
   <section class="topics-section">
     <div class="container">
       <div class="section-head">
-        <div class="section-kicker" data-ar="أمثلة للموضوعات المفتوحة" data-de="Gesprächsthemen">أمثلة للموضوعات المفتوحة</div>
-        <h2 data-ar="بنتكلم في إيه جوه النادي؟" data-de="Worüber sprechen wir im Club?">بنتكلم في إيه جوه النادي؟</h2>
+        <div class="section-kicker" data-ar="أمثلة للموضوعات المفتوحة" data-en="Examples of conversation topics" data-de="Beispiele für Gesprächsthemen">أمثلة للموضوعات المفتوحة</div>
+        <h2 data-ar="بنتكلم في إيه جوه النادي؟" data-en="What do we talk about in the club?" data-de="Worüber sprechen wir im Club?">بنتكلم في إيه جوه النادي؟</h2>
       </div>
       <div class="topics-grid">
-        <div class="topic-card">
-          <h3 data-ar="🎭 تمثيل مواقف الحياة اليومية" data-de="🎭 Rollenspiele & Alltag">🎭 تمثيل مواقف الحياة اليومية</h3>
-          <p data-ar="التعامل في المصالح الحكومية، السفر، المطاعم، والرد السريع في المواقف المفاجئة." data-de="Behördengänge, Reisen, Restaurants und spontane Reaktionen im Alltag.">التعامل في المصالح الحكومية، السفر، المطاعم، والرد السريع في المواقف المفاجئة.</p>
-        </div>
-        <div class="topic-card">
-          <h3 data-ar="💼 الحياة والعمل في ألمانيا" data-de="💼 Leben & Arbeiten">💼 الحياة والعمل في ألمانيا</h3>
-          <p data-ar="مواقف الشغل، الإنترفيوهات، التعامل مع الألمان، والثقافة اليومية هناك." data-de="Vorstellungsgespräche, Arbeitsalltag und Kultur in Deutschland.">مواقف الشغل، الإنترفيوهات، التعامل مع الألمان، والثقافة اليومية هناك.</p>
-        </div>
-        <div class="topic-card">
-          <h3 data-ar="🔥 مناظرات وآراء مفتوحة" data-de="🔥 Debatten & Meinungen">🔥 مناظرات وآراء مفتوحة</h3>
-          <p data-ar="موضوعات اجتماعية وتقنية شيقة تخليك تعبر عن رأيك وتناقش وتقنع بالألماني." data-de="Spannende Diskussionen, um deine Meinung sicher zu vertreten.">موضوعات اجتماعية وتقنية شيقة تخليك تعبر عن رأيك وتناقش وتقنع بالألماني.</p>
-        </div>
+        <div class="topic-card"><h3 data-ar="🎭 تمثيل مواقف الحياة اليومية" data-en="🎭 Everyday role-plays" data-de="🎭 Rollenspiele im Alltag">🎭 تمثيل مواقف الحياة اليومية</h3><p data-ar="التعامل في المصالح الحكومية، السفر، المطاعم، والرد السريع في المواقف المفاجئة." data-en="Dealing with public offices, travelling, restaurants, and responding naturally to unexpected situations." data-de="Behördengänge, Reisen, Restaurantbesuche und spontane Reaktionen in unerwarteten Situationen.">التعامل في المصالح الحكومية، السفر، المطاعم، والرد السريع في المواقف المفاجئة.</p></div>
+        <div class="topic-card"><h3 data-ar="💼 الحياة والعمل في ألمانيا" data-en="💼 Life and work in Germany" data-de="💼 Leben und Arbeiten in Deutschland">💼 الحياة والعمل في ألمانيا</h3><p data-ar="مواقف العمل، مقابلات التوظيف، التعامل مع الألمان، والثقافة اليومية هناك." data-en="Workplace situations, job interviews, communicating with Germans, and everyday culture." data-de="Situationen im Berufsalltag, Vorstellungsgespräche, Kommunikation mit Deutschen und Alltagskultur.">مواقف العمل، مقابلات التوظيف، التعامل مع الألمان، والثقافة اليومية هناك.</p></div>
+        <div class="topic-card"><h3 data-ar="🔥 مناظرات وآراء مفتوحة" data-en="🔥 Open debates and opinions" data-de="🔥 Offene Debatten und Meinungen">🔥 مناظرات وآراء مفتوحة</h3><p data-ar="موضوعات اجتماعية وتقنية شيقة تساعدك على التعبير عن رأيك والنقاش والإقناع بالألمانية." data-en="Interesting social and technology topics that help you express opinions, discuss ideas, and persuade others in German." data-de="Spannende gesellschaftliche und technische Themen, bei denen du lernst, deine Meinung auf Deutsch auszudrücken und überzeugend zu diskutieren.">موضوعات اجتماعية وتقنية شيقة تساعدك على التعبير عن رأيك والنقاش والإقناع بالألمانية.</p></div>
       </div>
-
-      <div class="native-banner">
-        <div class="native-badge">🇩🇪</div>
-        <div>
-          <h3 data-ar="مفاجأة الأسبوع: لقاء مع متحدث ألماني أصلي مرتين أسبوعياً!" data-de="Highlight: 2x pro Woche ein deutscher Muttersprachler!">مفاجأة الأسبوع: لقاء مع متحدث ألماني أصلي مرتين أسبوعياً!</h3>
-          <p data-ar="يومين في كل أسبوع بينضم لينا ضيف ألماني أصلي عشان تمارس اللغة مع أهلها وتكسر رهبة الكلام مع الأجانب نهائياً." data-de="Zweimal pro Woche ist ein deutscher Muttersprachler live dabei – für echte Sprechpraxis ohne Angst.">يومين في كل أسبوع بينضم لينا ضيف ألماني أصلي عشان تمارس اللغة مع أهلها وتكسر رهبة الكلام مع الأجانب نهائياً.</p>
-        </div>
-      </div>
+      <div class="native-banner"><div class="native-badge">🇩🇪</div><div><h3 data-ar="مفاجأة الأسبوع: لقاء مع متحدث ألماني أصلي مرتين أسبوعياً!" data-en="Weekly highlight: Meet a German native speaker twice a week!" data-de="Wochen-Highlight: Zweimal pro Woche mit einem deutschen Muttersprachler sprechen!">مفاجأة الأسبوع: لقاء مع متحدث ألماني أصلي مرتين أسبوعياً!</h3><p data-ar="مرتين كل أسبوع ينضم إلينا ضيف ألماني أصلي لتتدرب على اللغة مع أهلها وتتغلب على رهبة التحدث مع الأجانب." data-en="Twice a week, a German native speaker joins us so you can practise with a native speaker and become more comfortable speaking with others." data-de="Zweimal pro Woche nimmt ein deutscher Muttersprachler teil. So kannst du mit einem Muttersprachler üben und die Hemmung vor Gesprächen abbauen.">مرتين كل أسبوع ينضم إلينا ضيف ألماني أصلي لتتدرب على اللغة مع أهلها وتتغلب على رهبة التحدث مع الأجانب.</p></div></div>
     </div>
   </section>
-
   <section class="trial-section" id="trial">
-    <div class="container">
-      <div class="trial-card">
-        <div class="trial-icon">🎁</div>
-        <h2 data-ar="جرب بنفسك في الجلسة التجريبية المجانية!" data-de="Teste eine kostenlose Probestunde!">جرب بنفسك في الجلسة التجريبية المجانية!</h2>
-        <p data-ar="بنعمل جلسة تجريبية مجانية أسبوعياً لمدة 45 دقيقة على Zoom (100% Deutsch) عشان تعيش التجربة بنفسك قبل ما تشترك." data-de="Jede Woche bieten wir eine kostenlose 45-minütige Probestunde via Zoom an.">
-          بنعمل جلسة تجريبية مجانية أسبوعياً لمدة 45 دقيقة على Zoom (100% Deutsch) عشان تعيش التجربة بنفسك قبل ما تشترك.
-        </p>
-        <a href="https://wa.me/201000000000?text=أهلاً،%20عايز%20أحجز%20مكاني%20في%20الجلسة%20التجريبية%20المجانية%20الأسبوعية%20لنادي%20المحادثة%20Praktisches%20Deutsch" target="_blank" class="btn btn-green" data-ar="احجز مقعدك المجاني عبر واتساب" data-de="Kostenlose Probestunde per WhatsApp sichern">احجز مقعدك المجاني عبر واتساب</a>
-      </div>
-    </div>
+    <div class="container"><div class="trial-card">
+      <div class="trial-icon">🎁</div>
+      <h2 data-ar="جرّب بنفسك في الجلسة التجريبية المجانية!" data-en="Try it for yourself in a free trial session!" data-de="Probiere es in einer kostenlosen Probestunde aus!">جرّب بنفسك في الجلسة التجريبية المجانية!</h2>
+      <p data-ar="نقدم جلسة تجريبية مجانية أسبوعياً لمدة 45 دقيقة عبر Zoom (100% Deutsch)، لتعيش التجربة بنفسك قبل الاشتراك." data-en="We offer a free 45-minute trial session every week via Zoom (100% German), so you can experience the club before subscribing." data-de="Jede Woche bieten wir eine kostenlose 45-minütige Probestunde via Zoom (100% Deutsch) an, damit du den Club vor deiner Anmeldung kennenlernen kannst.">نقدم جلسة تجريبية مجانية أسبوعياً لمدة 45 دقيقة عبر Zoom (100% Deutsch)، لتعيش التجربة بنفسك قبل الاشتراك.</p>
+      <a href="https://wa.me/201000000000?text=Hello%2C%20I%20would%20like%20to%20book%20a%20free%20trial%20session%20for%20Praktisches%20Deutsch." target="_blank" rel="noopener" class="btn btn-green" data-ar="احجز مقعدك المجاني عبر واتساب" data-en="Reserve your free place on WhatsApp" data-de="Kostenlosen Platz per WhatsApp sichern">احجز مقعدك المجاني عبر واتساب</a>
+    </div></div>
   </section>
-
   <section class="cta" id="register">
     <div class="container">
-      <h2 data-ar="جاهز تتكلم ألماني كل يوم بدون ترجمة؟" data-de="Bereit, jeden Tag 100% Deutsch zu sprechen?">جاهز تتكلم ألماني كل يوم بدون ترجمة؟</h2>
-      <p data-ar="ساعة واحدة يومياً (من 9 لـ 10 مساءً) كفيلة تغير مستواك في الكلام. اشترك في أسبوعك الأول دلوقتي." data-de="Eine Stunde täglich reicht, um fließend zu sprechen. Starte jetzt deine erste Woche.">ساعة واحدة يومياً (من 9 لـ 10 مساءً) كفيلة تغير مستواك في الكلام. اشترك في أسبوعك الأول دلوقتي.</p>
-      <a href="https://wa.me/201000000000?text=أهلاً،%20عايز%20أشترك%20أسبوع%20في%20نادي%20المحادثة%20Praktisches%20Deutsch%20(1000%20جنيه)%20وابعتلي%20بيانات%20الدفع" target="_blank" class="btn" data-ar="اشترك الآن عبر واتساب" data-de="Jetzt per WhatsApp starten">اشترك الآن عبر واتساب</a>
+      <h2 data-ar="جاهز تتكلم ألماني كل يوم بدون ترجمة؟" data-en="Ready to speak German every day without translation?" data-de="Bereit, jeden Tag ohne Übersetzung Deutsch zu sprechen?">جاهز تتكلم ألماني كل يوم بدون ترجمة؟</h2>
+      <p data-ar="ساعة واحدة يومياً (من 9 إلى 10 مساءً) تمنحك فرصة مستمرة لممارسة الكلام. اشترك في أسبوعك الأول الآن." data-en="One hour every day (9–10 PM) gives you consistent speaking practice. Join us for your first week now." data-de="Eine Stunde täglich (21–22 Uhr) bietet dir regelmäßige Sprechpraxis. Starte jetzt mit deiner ersten Woche.">ساعة واحدة يومياً (من 9 إلى 10 مساءً) تمنحك فرصة مستمرة لممارسة الكلام. اشترك في أسبوعك الأول الآن.</p>
+      <a href="https://wa.me/201000000000?text=Hello%2C%20I%20would%20like%20to%20join%20Praktisches%20Deutsch%20for%20one%20week." target="_blank" rel="noopener" class="btn" data-ar="اشترك الآن عبر واتساب" data-en="Join now via WhatsApp" data-de="Jetzt per WhatsApp anmelden">اشترك الآن عبر واتساب</a>
     </div>
   </section>
 </main>
-
-<footer>
-  <div class="container footer-content">
-    <div class="footer-logo">Praktisches Deutsch</div>
-    <div class="footer-text">© 2026 Praktisches Deutsch. Alle Rechte vorbehalten.</div>
-  </div>
-</footer>
-
+<footer><div class="container footer-content"><div class="footer-logo">Praktisches Deutsch</div><div class="footer-text" data-ar="© 2026 Praktisches Deutsch. جميع الحقوق محفوظة." data-en="© 2026 Praktisches Deutsch. All rights reserved." data-de="© 2026 Praktisches Deutsch. Alle Rechte vorbehalten.">© 2026 Praktisches Deutsch. جميع الحقوق محفوظة.</div></div></footer>
 <script>
-  const toggleBtn = document.getElementById('languageToggle');
-  let currentLang = 'ar';
-  toggleBtn.addEventListener('click', () => {
-    currentLang = currentLang === 'ar' ? 'de' : 'ar';
-    document.documentElement.lang = currentLang;
-    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-    document.querySelectorAll('[data-ar]').forEach(el => {
-      el.textContent = el.getAttribute(`data-${currentLang}`);
+  const translations = {
+    ar: {label: "العربية", dir: "rtl"},
+    en: {label: "English", dir: "ltr"},
+    de: {label: "Deutsch", dir: "ltr"}
+  };
+  const languageButtons = document.querySelectorAll(".lang-btn[data-lang]");
+
+  function setLanguage(lang) {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = translations[lang].dir;
+    document.querySelectorAll("[data-ar][data-en][data-de]").forEach(element => {
+      element.textContent = element.getAttribute(`data-${lang}`);
     });
+    languageButtons.forEach(button => {
+      const isActive = button.dataset.lang === lang;
+      button.classList.toggle("active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+    });
+    try { localStorage.setItem("praktischesDeutschLanguage", lang); } catch (error) {}
+  }
+
+  languageButtons.forEach(button => {
+    button.addEventListener("click", () => setLanguage(button.dataset.lang));
   });
+
+  let savedLanguage = "ar";
+  try { savedLanguage = localStorage.getItem("praktischesDeutschLanguage") || "ar"; } catch (error) {}
+  setLanguage(Object.prototype.hasOwnProperty.call(translations, savedLanguage) ? savedLanguage : "ar");
 </script>
 </body>
 </html>
